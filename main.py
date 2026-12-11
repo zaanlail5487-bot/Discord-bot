@@ -396,13 +396,4 @@ async def on_app_command_error(interaction: discord.Interaction, error: app_comm
         await interaction.response.send_message("❌ 錯誤：機器人缺少必要權限，請檢查機器人身分組設定！", ephemeral=True)
     else:
         print(f"未預期的錯誤: {error}")
-        if not interaction.response.is_done():
-            await interaction.response.send_message("❌ 執行指令時發生未知的錯誤。", ephemeral=True)
-
-# ==================== 啟動程式 ====================
-if __name__ == "__main__":
-    keep_alive()
-    TOKEN = os.environ.get("DISCORD_TOKEN")
-    if not TOKEN:
-        raise ValueError("找不到 DISCORD_TOKEN 環境變數！請在 Render 後台設定。")
-    bot.run(TOKEN)
+        if not interac
